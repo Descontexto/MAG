@@ -235,11 +235,16 @@ a.card:hover{transform:rotate(-1.5deg) translateY(-4px)}
 .cap dd{margin:2px 0 0;font-weight:600;font-size:17px}
 .cap .pend{padding:18px;font-weight:600;color:var(--mute)}
 .eq .btns{margin-top:36px}
+.gen{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;background:var(--ink);color:var(--bg);border:3px solid var(--line);padding:16px 20px;margin-bottom:28px}
+.gen .gl{font:800 13px Montserrat,sans-serif;background:var(--yel);color:#111;padding:4px 10px}
+.gen b{display:block;font-size:13px;opacity:.75}
+.gen span:last-child{font-weight:600;font-size:19px}
 </style>
 <section class="band eq" data-view="equipo">
   <div class="wrap">
     <h2>Quién hizo cada cápsula</h2>
     <p class="intro">Cada cápsula la hizo un equipo distinto de estudiantes de noveno semestre.</p>
+    <div class="gen"><span class="gl">En las tres cápsulas</span><span><b>Edición de video y animaciones</b>Osvaldo Olvera</span></div>
     <div class="caps">
       <article class="cap"><header><span class="num" style="background:var(--yel);color:#111">01</span><div><span class="lv">Cápsula</span><h3>El baile de los 41</h3></div></header>
         <dl><div><dt>Investigación</dt><dd>Efrén Gonzalez</dd></div>
@@ -247,7 +252,9 @@ a.card:hover{transform:rotate(-1.5deg) translateY(-4px)}
         <div><dt>Locución</dt><dd>Santiago Fuentes</dd></div>
         <div><dt>Recursos visuales</dt><dd>Hefzi-bá Salgado, Sophia Miranda, Jenifer Miller y Fernanda Lira</dd></div></dl></article>
       <article class="cap"><header><span class="num" style="background:var(--red);color:#fff">02</span><div><span class="lv">Cápsula</span><h3>El Gran Juicio Universal</h3></div></header>
-        <p class="pend">Créditos por publicar.</p></article>
+        <dl><div><dt>Investigación</dt><dd>Mauricio Muñoz</dd></div>
+        <div><dt>Locución</dt><dd>Citlali Santamaría</dd></div>
+        <div><dt>Recursos visuales</dt><dd>Aldo Rodríguez, Karla Covarrubias y Katja Guerrero</dd></div></dl></article>
       <article class="cap"><header><span class="num" style="background:#004098;color:#fff">03</span><div><span class="lv">Cápsula</span><h3>Indígenas de Guatemala</h3></div></header>
         <dl><div><dt>Investigación</dt><dd>Eduardo González y Ximena Luevano</dd></div>
         <div><dt>Guion</dt><dd>Ayelén Olivares y Jaime Vargas</dd></div>
@@ -301,8 +308,24 @@ const OBRAS = [
    {t:"¿Qué características técnicas y visuales permitieron que las hojas de Posada llamaran la atención al instante y se tiraran miles de copias?", o:["El uso de serigrafía multicolor sobre papel blanco satinado sin texto.","El aguafuerte de trazos suaves impreso a mano para ediciones limitadas de colección.","La litografía en tonos pastel acompañada únicamente de titulares cortos.","La tinta negra plana sobre papel salmón y terracota, impresa con grabado en relieve sobre metal junto a tipos móviles."], correcta:3, x:"Tinta negra plana sobre papel salmón o terracota, con grabado en relieve sobre metal y tipos móviles: barato, rápido de imprimir y muy llamativo."},
    {t:"¿Qué papel cumplió el trabajo de Posada desde la imprenta de Antonio Vanegas Arroyo y con qué fenómeno actual se relaciona?", o:["Funcionó como boletín oficial del gobierno y hoy equivale a los comunicados institucionales.","Actuó como un noticiero popular lleno de ironía y hoy se asemeja a los memes o ilustraciones que circulan en segundos para burlarse, opinar o señalar una injusticia.","Sirvió como revista cultural de élite y hoy se compara con los catálogos digitales de museos.","Operó como manual de técnicas de imprenta y hoy corresponde a los tutoriales de diseño gráfico."], correcta:1, x:"Era un noticiero popular con ironía; hoy cumpliría esa función un meme o una ilustración que circula en segundos para burlarse, opinar o denunciar."}
   ]},
- {titulo:"El Gran Juicio Universal", tecnica:"", autor:"Manuel Manilla", anio:"", youtube:"7bkcTjENbU0", desc:"", preguntas:[]},
- {titulo:"Indígenas de Guatemala", tecnica:"", autor:"Leopoldo Méndez", anio:"", youtube:"tJmCTXB_Ia4", desc:"", preguntas:[]}
+ {titulo:"El Gran Juicio Universal", tecnica:"Grabado en relieve y tipos móviles", autor:"Manuel Manilla", anio:"", youtube:"7bkcTjENbU0",
+  desc:"Hoja volante del taller de Antonio Vanegas Arroyo: la prensa del pueblo, impresa en hojas de colores y vendida en las plazas.",
+  preguntas:[
+   {t:"¿Quién fue Manuel Manilla?", o:["Quien tranquilizó a la población publicando un artículo científico que aseguraba que solo se trataba de una lluvia de estrellas.","El primer ilustrador del taller de Antonio Vanegas Arroyo; se le atribuyen unas 500 ilustraciones.","Quien hizo de La Calavera un ícono nacional, como sucesor de José Guadalupe Posada, con 500 ilustraciones atribuidas."], correcta:1, x:"Manilla fue el primer ilustrador del taller de Vanegas Arroyo, antes que Posada, y se le atribuyen unas 500 ilustraciones."},
+   {t:"¿Por qué el cometa y las explosiones se ven blancos en la pieza?", o:["Porque se cubrieron con tinta blanca antes de reproducir la pieza en masa.","Porque se limpió la tinta de esa área antes de presionarla.","Porque son zonas talladas que no reciben tinta."], correcta:2, x:"En el grabado en relieve, lo que se talla queda hundido y no recibe tinta; por eso esas zonas quedan del color del papel."},
+   {t:"¿Qué técnica de estampa se usó en la pieza?", o:["Grabado en relieve combinado con tipografía de tipos móviles.","Gofrado combinado con impresión de la tipografía en línea.","Grabado en hueco combinado con tipografía digital."], correcta:0, x:"La imagen es un grabado en relieve y el texto se compuso con tipos móviles, como en las demás hojas del taller."},
+   {t:"¿Qué eran las hojas volantes en esa época?", o:["Una gran noticia de un lado y publicidad del otro, en hojas reutilizadas.","Noticias extraordinarias impresas en gran tamaño para pegarse en las paredes de lugares públicos.","La prensa del pueblo, en hojas de colores que se vendían en las plazas."], correcta:2, x:"Las hojas volantes eran la prensa popular: baratas, de colores y vendidas de mano en mano en las plazas."},
+   {t:"¿En qué museo se encuentra la pieza?", o:["Museo de Artes Gráficas (MAG), en Saltillo.","Museo Rubén Herrera, en Saltillo.","Centro Cultural Vito Alessio Robles, en Saltillo."], correcta:0, x:"La pieza forma parte del acervo del Museo de Artes Gráficas (MAG) de Saltillo."}
+  ]},
+ {titulo:"Indígenas de Guatemala", tecnica:"Grabado en linóleo", autor:"Leopoldo Méndez", anio:"", youtube:"tJmCTXB_Ia4",
+  desc:"Estampa en linóleo de Leopoldo Méndez, fundador del Taller de Gráfica Popular, que usa el claroscuro para dar volumen y dramatismo a una obra en un solo color.",
+  preguntas:[
+   {t:"¿Qué elemento visual concentra el foco principal de la obra y atrae de inmediato la mirada del espectador por su posición y orientación?", o:["Las casas y la línea del horizonte.","Las tres figuras humanas (la mujer, su niño y el hombre).","El cielo y las manchas de tinta del fondo.","La pared del fondo sin detalles."], correcta:1, x:"Por su posición y orientación, las tres figuras humanas (la mujer, su niño y el hombre) son el centro de atención de la obra."},
+   {t:"¿Por qué resultan especialmente buscadas la primera y la última pieza numerada de una colección en la impresión en linóleo?", o:["Porque son las más grandes de toda la serie.","Porque se imprimen en distintos colores que el resto.","Porque son las únicas firmadas por el artista.","Por la nitidez de ser estampadas por primera vez o por ser la última vez que se usa la plancha."], correcta:3, x:"La primera estampa sale con la plancha más nítida y la última marca el final de su uso; por eso son las más buscadas."},
+   {t:"¿Qué colectivo artístico fundó Leopoldo Méndez en 1937 junto a otros creadores con una postura crítica frente al fascismo y al imperialismo?", o:["La Academia de San Carlos.","El Movimiento Muralista Independiente.","El Taller de Gráfica Popular.","El Círculo de Grabadores de México."], correcta:2, x:"En 1937 Méndez fundó, con otros artistas, el Taller de Gráfica Popular, un colectivo con postura crítica frente al fascismo y al imperialismo."},
+   {t:"¿Cómo se orienta la carga visual de la composición a partir de elementos como la pared, el horizonte y el piso?", o:["En horizontal, de izquierda a derecha.","En vertical, de abajo hacia arriba.","En diagonal, de la esquina superior izquierda hacia la inferior derecha.","De forma circular alrededor del centro."], correcta:2, x:"La pared, el horizonte y el piso dirigen la mirada en diagonal, de la esquina superior izquierda a la inferior derecha."},
+   {t:"¿Qué recurso utiliza Leopoldo Méndez para generar contraste, volumen y dramatismo sin saturar la obra monocromática?", o:["El claroscuro.","El puntillismo.","El esfumado a color.","El grabado en hueco con ácido."], correcta:0, x:"Con el claroscuro, el juego entre zonas de luz y de sombra, Méndez logra contraste, volumen y dramatismo con un solo color."}
+  ]}
 ];
 const COL=["c0","c1","c2"], NB=["var(--yel)","var(--red)","#004098"], NC=["#111","#fff","#fff"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
